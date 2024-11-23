@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rowseal"
+version = "0.1.0"
+description = "Per-tenant envelope encryption for database fields, bound to tenant, table, column and row."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "rowseal contributors" }]
+dependencies = ["cryptography>=43", "typer>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
+
+[project.scripts]
+rowseal = "rowseal.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rowseal"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option"]
